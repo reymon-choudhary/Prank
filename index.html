@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khat Aaya Hai! 🕊️</title>
+    <style>
+        body { background-color: #fceade; font-family: 'Georgia', serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        .scene { text-align: center; cursor: pointer; }
+        .pigeon { font-size: 70px; animation: flyIn 2.5s ease-out forwards, bobbing 1s ease-in-out infinite alternate; position: relative; }
+        .envelope { width: 260px; height: 160px; background: #cd935a; margin: 20px auto; border-radius: 5px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); display: flex; justify-content: center; align-items: center; color: #fff; font-weight: bold; font-size: 16px; border: 3px dashed #fff; opacity: 0; animation: showEnvelope 0.5s ease-out 2s forwards; transition: transform 0.3s; }
+        .envelope:hover { transform: scale(1.05); }
+        .letter { display: none; width: 300px; background: #fffdf9; padding: 30px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); border: 2px solid #dfd5c6; animation: openLetter 0.5s ease-out forwards; }
+        .letter h2 { color: #a0522d; margin-top: 0; border-bottom: 2px dashed #cd935a; padding-bottom: 10px; font-size: 22px; }
+        .letter p { font-size: 20px; color: #3e2723; font-weight: bold; line-height: 1.5; font-style: italic; }
+        @keyframes flyIn { from { transform: translateY(-100vh) scale(0.2); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+        @keyframes bobbing { from { top: 0px; } to { top: -10px; } }
+        @keyframes showEnvelope { to { opacity: 1; } }
+        @keyframes openLetter { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="scene" id="mainScene" onclick="openKhat()">
+    <div class="pigeon" id="pigeonIcon">🕊️</div>
+    <div class="envelope" id="envelopeBox">📬 TAP TO OPEN LETTER</div>
+    
+    <div class="letter" id="letterBox">
+        <h2>📜 Shahi Paigaam...</h2>
+        <p>"tum muje hmesha mna krti hio.. hmesha datti ho... hmesha mna krtoiho... jb dekho na ..jbdekho dekho naaa, tumne data mna kia!!!!"</p>
+    </div>
+</div>
+
+<script>
+    function openKhat() {
+        if(document.getElementById('envelopeBox').style.opacity == "1" || document.getElementById('envelopeBox').style.display !== 'none') {
+            document.getElementById('envelopeBox').style.display = 'none';
+            document.getElementById('pigeonIcon').style.display = 'none';
+            document.getElementById('letterBox').style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>
